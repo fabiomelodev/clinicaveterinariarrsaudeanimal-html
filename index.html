@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>R&R Saúde Animal | Clínica Veterinária em Mogi das Cruzes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            deep: '#116068',
+                            light: '#c2ebb8',
+                            accent: '#0d4b52',
+                            softBg: '#f2faf4',
+                            darkText: '#1c2d2f'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <style>
+        [x-cloak] {
+            display: none !important;
+        }
+
+        /* Custom Pulse Animation for WhatsApp */
+        @keyframes custom-pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+            }
+
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 0 0 15px rgba(34, 197, 94, 0);
+            }
+        }
+
+        .pulse-whatsapp {
+            animation: custom-pulse 2s infinite;
+        }
+    </style>
+</head>
+
+<body class="font-sans bg-white text-brand-darkText antialiased selection:bg-brand-light selection:text-brand-deep">
+
+    <header x-data="{ mobileMenuOpen: false, isScrolled: false }" @scroll.window="isScrolled = (window.scrollY > 20)"
+        :class="isScrolled ? 'bg-white/95 backdrop-blur-md shadow-sm border-b border-gray-100 py-4' : 'bg-white py-6'"
+        class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between">
+
+                <a href="#inicio" class="flex items-center space-x-3 group">
+                    <div
+                        class="w-10 h-10 rounded-xl bg-brand-deep flex items-center justify-center text-white transition-transform group-hover:scale-105">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 fill-current" viewBox="0 0 24 24">
+                            <path
+                                d="M12 14c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3zm-4.5-4c1.38 0 2.5-1.12 2.5-2.5S8.88 5 7.5 5 5 6.12 5 7.5 6.12 10 7.5 10zm9 0c1.38 0 2.5-1.12 2.5-2.5S17.88 5 16.5 5 14 6.12 14 7.5 15.12 10 16.5 10zm-11 7.5c0 1.38 1.12 2.5 2.5 2.5s2.5-1.12 2.5-2.5-1.12-2.5-2.5-2.5-2.5 1.12-2.5 2.5zm8 0c0 1.38 1.12 2.5 2.5 2.5s2.5-1.12 2.5-2.5-1.12-2.5-2.5-2.5-2.5 1.12-2.5 2.5z" />
+                        </svg>
+                    </div>
+                    <span class="text-xl font-bold tracking-tight text-brand-deep">R&R <span
+                            class="text-brand-darkText font-medium text-lg">Saúde Animal</span></span>
+                </a>
+
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#inicio"
+                        class="text-sm font-semibold text-brand-deep hover:text-brand-accent transition-colors">Início</a>
+                    <a href="#sobre-nos"
+                        class="text-sm font-semibold text-gray-600 hover:text-brand-deep transition-colors">Sobre
+                        Nós</a>
+                    <a href="#servicos"
+                        class="text-sm font-semibold text-gray-600 hover:text-brand-deep transition-colors">Serviços</a>
+                    <a href="#diferenciais"
+                        class="text-sm font-semibold text-gray-600 hover:text-brand-deep transition-colors">Diferenciais</a>
+                    <a href="#contato"
+                        class="text-sm font-semibold text-gray-600 hover:text-brand-deep transition-colors">Contato</a>
+                </nav>
+
+                <div class="hidden md:block">
+                    <a href="https://wa.me/5511989862294" target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl text-sm font-bold text-brand-deep bg-brand-light hover:bg-opacity-80 shadow-sm transition-all duration-200 transform hover:-translate-y-0.5">
+                        Agendar Consulta
+                    </a>
+                </div>
+
+                <div class="md:hidden">
+                    <button @click="mobileMenuOpen = !mobileMenuOpen" type="button"
+                        class="text-brand-deep p-2 focus:outline-none" aria-label="Menu principal">
+                        <svg x-show="!mobileMenuOpen" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                        <svg x-show="mobileMenuOpen" x-cloak class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div x-show="mobileMenuOpen" x-cloak x-transition:enter="transition ease-out duration-200"
+            x-transition:enter-start="opacity-0 -translate-y-4" x-transition:enter-end="opacity-100 translate-y-0"
+            x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100 translate-y-0"
+            x-transition:leave-end="opacity-0 -translate-y-4"
+            class="md:hidden absolute top-full left-0 right-0 bg-white border-b border-gray-100 shadow-xl px-4 py-6 space-y-4">
+            <nav class="flex flex-col space-y-4">
+                <a href="#inicio" @click="mobileMenuOpen = false"
+                    class="text-base font-semibold text-brand-deep px-3 py-2 rounded-lg bg-brand-softBg">Início</a>
+                <a href="#sobre-nos" @click="mobileMenuOpen = false"
+                    class="text-base font-semibold text-gray-600 hover:text-brand-deep px-3 py-2">Sobre Nós</a>
+                <a href="#servicos" @click="mobileMenuOpen = false"
+                    class="text-base font-semibold text-gray-600 hover:text-brand-deep px-3 py-2">Serviços</a>
+                <a href="#diferenciais" @click="mobileMenuOpen = false"
+                    class="text-base font-semibold text-gray-600 hover:text-brand-deep px-3 py-2">Diferenciais</a>
+                <a href="#contato" @click="mobileMenuOpen = false"
+                    class="text-base font-semibold text-gray-600 hover:text-brand-deep px-3 py-2">Contato</a>
+            </nav>
+            <div class="pt-4 border-t border-gray-100">
+                <a href="https://wa.me/5511989862294" target="_blank" rel="noopener noreferrer"
+                    class="w-full flex items-center justify-center py-3 rounded-xl text-base font-bold text-brand-deep bg-brand-light shadow-sm">
+                    Fale Conosco no WhatsApp
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section id="inicio"
+        class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 bg-gradient-to-b from-brand-softBg via-white to-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+
+                <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+                    <span
+                        class="inline-flex items-center px-4 py-1.5 rounded-full text-xs font-bold tracking-wide uppercase bg-brand-light bg-opacity-40 text-brand-deep">
+                        🐾 Cuidado Premium em Mogi das Cruzes
+                    </span>
+                    <h1
+                        class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-brand-darkText leading-[1.1]">
+                        Saúde e bem-estar para quem te dá <span class="text-brand-deep">amor incondicional</span>
+                    </h1>
+                    <p class="text-lg text-gray-600 max-w-xl mx-auto lg:mx-0 font-medium leading-relaxed">
+                        Na Clínica Veterinária R&R Saúde Animal, combinamos medicina moderna, infraestrutura completa e
+                        muito carinho para oferecer a melhor assistência ao seu pet.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="https://wa.me/5511989862294" target="_blank" rel="noopener noreferrer"
+                            class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-xl text-base font-bold text-white bg-brand-deep hover:bg-brand-accent shadow-lg shadow-brand-deep/20 transition-all duration-200 transform hover:-translate-y-1">
+                            <svg class="w-5 h-5 mr-2 fill-current" viewBox="0 0 24 24">
+                                <path
+                                    d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.713-1.457L0 24zm6.59-4.846c1.6.95 3.498 1.45 5.441 1.451 5.428 0 9.842-4.414 9.845-9.845.001-2.631-1.024-5.105-2.887-6.968C17.18 1.87 14.704.846 12.01.846c-5.435 0-9.85 4.414-9.853 9.847-.001 1.993.521 3.946 1.512 5.669l-.999 3.65 3.737-.981zM17.486 14.4c-.3-.149-1.777-.878-2.051-.977-.274-.1-.474-.149-.673.15-.199.299-.772.977-.946 1.175-.174.199-.349.224-.648.075-.3-.149-1.266-.467-2.41-1.487-.89-.793-1.49-1.773-1.664-2.072-.174-.299-.019-.461.13-.609.135-.133.3-.349.449-.523.15-.174.2-.299.3-.499.1-.199.05-.374-.025-.523-.075-.15-.673-1.62-.922-2.218-.242-.584-.488-.504-.673-.513-.173-.008-.373-.01-.573-.01-.2 0-.523.075-.797.373-.274.299-1.045 1.022-1.045 2.492 0 1.47 1.07 2.891 1.219 3.09.149.199 2.107 3.216 5.106 4.51 1.171.507 2.022.775 2.721.997.702.222 1.34.192 1.844.117.562-.083 1.777-.726 2.027-1.429.25-.703.25-1.306.175-1.429-.076-.124-.275-.199-.574-.349z" />
+                            </svg>
+                            Falar com Veterinário
+                        </a>
+                        <a href="#servicos"
+                            class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-xl text-base font-bold text-gray-700 bg-white hover:bg-gray-50 border border-gray-200 transition-all duration-200">
+                            Conhecer Serviços
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6 relative flex justify-center items-center">
+                    <div class="relative w-full max-w-md lg:max-w-none px-4">
+                        <div
+                            class="absolute inset-0 bg-brand-light rounded-3xl transform rotate-3 scale-102 opacity-40">
+                        </div>
+                        <img src="./image.png" alt="Veterinário cuidando de um cão sorridente"
+                            class="rounded-3xl shadow-xl w-full object-cover h-[450px] relative z-10 border-4 border-white">
+
+                        <div
+                            class="absolute bottom-6 -left-4 z-20 bg-white p-4 rounded-2xl shadow-lg flex items-center space-x-3 border border-gray-100 hidden sm:flex">
+                            <div
+                                class="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 font-bold text-lg">
+                                ✓</div>
+                            <div>
+                                <p class="text-xs text-gray-500 font-medium">Atendimento</p>
+                                <p class="text-sm font-bold text-brand-darkText">Altamente Qualificado</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="sobre-nos" class="py-24 bg-white border-t border-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+
+                <div class="lg:col-span-5 order-2 lg:order-1">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?q=80&w=800&auto=format&fit=crop"
+                            alt="Equipe médica e clínica veterinária moderna"
+                            class="rounded-2xl shadow-md w-full object-cover h-[400px]">
+                        <div
+                            class="absolute -bottom-6 -right-6 w-32 h-32 bg-brand-light opacity-30 rounded-full -z-10 blur-xl">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 order-1 lg:order-2 space-y-6">
+                    <div class="space-y-2">
+                        <span class="text-brand-deep font-bold text-sm tracking-wider uppercase">Quem Somos</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-darkText tracking-tight">
+                            Uma família dedicada a cuidar da sua família
+                        </h2>
+                    </div>
+                    <p class="text-gray-600 font-medium leading-relaxed">
+                        Fundada com o propósito de humanizar o atendimento médico-veterinário em Mogi das Cruzes, a
+                        **Clínica Veterinária R&R Saúde Animal** conta com um espaço planejado para proporcionar
+                        conforto e segurança, reduzindo ao máximo o estresse dos animais.
+                    </p>
+                    <p class="text-gray-600 font-medium leading-relaxed">
+                        Nossos profissionais participam constantemente de atualizações científicas para garantir
+                        diagnósticos precisos e tratamentos eficazes, atuando sempre com ética, transparência e profundo
+                        respeito à vida animal.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4 pt-4">
+                        <div class="border-l-4 border-brand-deep pl-4">
+                            <p class="text-2xl font-black text-brand-deep">100%</p>
+                            <p class="text-xs text-gray-500 font-bold uppercase tracking-wider">Foco no Bem-Estar</p>
+                        </div>
+                        <div class="border-l-4 border-brand-light pl-4">
+                            <p class="text-2xl font-black text-brand-deep">Ampla</p>
+                            <p class="text-xs text-gray-500 font-bold uppercase tracking-wider">Estrutura Médica</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="servicos" class="py-24 bg-brand-softBg bg-opacity-60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+                <span class="text-brand-deep font-bold text-sm tracking-wider uppercase">Especialidades</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-darkText tracking-tight">
+                    Cuidados completos em um só lugar
+                </h2>
+                <p class="text-gray-600 font-medium">
+                    Oferecemos uma gama completa de serviços assistenciais para garantir que seu pet tenha uma vida
+                    longa, saudável e feliz.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+                <div
+                    class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 group flex flex-col justify-between border border-gray-100">
+                    <div class="space-y-4">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-brand-softBg flex items-center justify-center text-brand-deep group-hover:bg-brand-deep group-hover:text-white transition-colors duration-300">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 fill-none stroke-current"
+                                viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M4.8 2.3A10.4 10.4 0 0 0 2 12a10 10 0 0 0 10 10A10 10 0 0 0 22 12A10.4 10.4 0 0 0 19.2 2.3" />
+                                <path d="M12 12V2" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-brand-darkText">Consultas Gerais</h3>
+                        <p class="text-sm text-gray-500 leading-relaxed font-medium">
+                            Avaliações clínicas minuciosas, orientações de rotina e acompanhamento com veterinários
+                            experientes.
+                        </p>
+                    </div>
+                    <div class="pt-6">
+                        <span
+                            class="text-xs font-bold text-brand-deep inline-flex items-center group-hover:underline">Saiba
+                            mais →</span>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 group flex flex-col justify-between border border-gray-100">
+                    <div class="space-y-4">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-brand-softBg flex items-center justify-center text-brand-deep group-hover:bg-brand-deep group-hover:text-white transition-colors duration-300">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 fill-none stroke-current"
+                                viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m18 2 4 4" />
+                                <path d="m17 7 3-3" />
+                                <path d="M16 4 9 11l-3-3" />
+                                <path d="m11 14 3-3" />
+                                <path d="m5 11-3 3v4h4l3-3" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-brand-darkText">Vacinação Preventiva</h3>
+                        <p class="text-sm text-gray-500 leading-relaxed font-medium">
+                            Aplicação de vacinas importadas essenciais (V10, Antirrábica, Gripe) para blindar a
+                            imunidade do seu amigo.
+                        </p>
+                    </div>
+                    <div class="pt-6">
+                        <span
+                            class="text-xs font-bold text-brand-deep inline-flex items-center group-hover:underline">Saiba
+                            mais →</span>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 group flex flex-col justify-between border border-gray-100">
+                    <div class="space-y-4">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-brand-softBg flex items-center justify-center text-brand-deep group-hover:bg-brand-deep group-hover:text-white transition-colors duration-300">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 fill-none stroke-current"
+                                viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M6 18H2" />
+                                <path d="M20 22H4" />
+                                <path d="M12 18a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" />
+                                <path d="M12 2v8" />
+                                <path d="M9 6h6" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-brand-darkText">Exames Diagnósticos</h3>
+                        <p class="text-sm text-gray-500 leading-relaxed font-medium">
+                            Laboratório de análises clínicas integrado para resultados rápidos e suporte cirúrgico ou
+                            terapêutico imediato.
+                        </p>
+                    </div>
+                    <div class="pt-6">
+                        <span
+                            class="text-xs font-bold text-brand-deep inline-flex items-center group-hover:underline">Saiba
+                            mais →</span>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 group flex flex-col justify-between border border-gray-100">
+                    <div class="space-y-4">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-brand-softBg flex items-center justify-center text-brand-deep group-hover:bg-brand-deep group-hover:text-white transition-colors duration-300">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 fill-none stroke-current"
+                                viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-brand-darkText">Cirurgias & Castração</h3>
+                        <p class="text-sm text-gray-500 leading-relaxed font-medium">
+                            Centro cirúrgico altamente equipado e monitoramento anestésico rígido para procedimentos
+                            eletivos e complexos.
+                        </p>
+                    </div>
+                    <div class="pt-6">
+                        <span
+                            class="text-xs font-bold text-brand-deep inline-flex items-center group-hover:underline">Saiba
+                            mais →</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="diferenciais" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start mb-20">
+                <div class="lg:col-span-5 space-y-4">
+                    <span class="text-brand-deep font-bold text-sm tracking-wider uppercase">Por que nos escolher</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-darkText tracking-tight">
+                        Excelência que transforma o atendimento
+                    </h2>
+                    <p class="text-gray-600 font-medium leading-relaxed">
+                        Entendemos que cada pet possui uma personalidade e necessidades únicas. Investimos no que há de
+                        melhor para entregar tranquilidade a você.
+                    </p>
+                </div>
+
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div class="flex items-start space-x-4">
+                        <div class="p-2 bg-emerald-50 rounded-lg text-emerald-600">✓</div>
+                        <div>
+                            <h4 class="font-bold text-brand-darkText">Ambiente Acolhedor</h4>
+                            <p class="text-sm text-gray-500">Clínica higienizada e livre de estresse focado no conforto
+                                do paciente.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-4">
+                        <div class="p-2 bg-emerald-50 rounded-lg text-emerald-600">✓</div>
+                        <div>
+                            <h4 class="font-bold text-brand-darkText">Equipamentos Modernos</h4>
+                            <p class="text-sm text-gray-500">Tecnologia avançada para exames e cirurgias seguras.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-4">
+                        <div class="p-2 bg-emerald-50 rounded-lg text-emerald-600">✓</div>
+                        <div>
+                            <h4 class="font-bold text-brand-darkText">Localização Prática</h4>
+                            <p class="text-sm text-gray-500">Fácil acesso no Jardim Cintia com estacionamento integrado.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-4">
+                        <div class="p-2 bg-emerald-50 rounded-lg text-emerald-600">✓</div>
+                        <div>
+                            <h4 class="font-bold text-brand-darkText">Horários Estendidos</h4>
+                            <p class="text-sm text-gray-500">Atendimento de segunda a sexta até as 21h para sua
+                                comodidade.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-100 pt-16">
+                <div class="text-center mb-12">
+                    <p class="text-xs uppercase font-extrabold tracking-widest text-brand-deep">O que dizem os tutores
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+                    <div
+                        class="bg-brand-softBg bg-opacity-40 p-8 rounded-2xl border border-gray-100 flex flex-col justify-between">
+                        <p class="text-gray-600 italic text-sm leading-relaxed font-medium">
+                            "O atendimento da R&R é simplesmente maravilhoso. Levei meu gatinho que estava muito
+                            assustado e a veterinária teve uma paciência incrível. Recomendo de olhos fechados!"
+                        </p>
+                        <div class="mt-6 flex items-center space-x-3">
+                            <div
+                                class="w-10 h-10 rounded-full bg-brand-light flex items-center justify-center font-bold text-brand-deep text-sm">
+                                MA</div>
+                            <div>
+                                <h5 class="text-sm font-bold text-brand-darkText">Mariana Almeida</h5>
+                                <p class="text-xs text-gray-400">Tutora do Oliver</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-brand-softBg bg-opacity-40 p-8 rounded-2xl border border-gray-100 flex flex-col justify-between">
+                        <p class="text-gray-600 italic text-sm leading-relaxed font-medium">
+                            "Melhor veterinária de Mogi. Infraestrutura limpa, moderna e os profissionais passam muita
+                            segurança nos diagnósticos. O preço é muito justo pelo nível do serviço."
+                        </p>
+                        <div class="mt-6 flex items-center space-x-3">
+                            <div
+                                class="w-10 h-10 rounded-full bg-brand-light flex items-center justify-center font-bold text-brand-deep text-sm">
+                                RS</div>
+                            <div>
+                                <h5 class="text-sm font-bold text-brand-darkText">Ricardo Santos</h5>
+                                <p class="text-xs text-gray-400">Tutor do Thor</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-brand-softBg bg-opacity-40 p-8 rounded-2xl border border-gray-100 flex flex-col justify-between">
+                        <p class="text-gray-600 italic text-sm leading-relaxed font-medium">
+                            "O horário até as 21h me salvou várias vezes, pois consigo levar a Mel depois que saio do
+                            trabalho. Toda a equipe é super atenciosa e apaixonada por animais."
+                        </p>
+                        <div class="mt-6 flex items-center space-x-3">
+                            <div
+                                class="w-10 h-10 rounded-full bg-brand-light flex items-center justify-center font-bold text-brand-deep text-sm">
+                                CF</div>
+                            <div>
+                                <h5 class="text-sm font-bold text-brand-darkText">Camila Ferraz</h5>
+                                <p class="text-xs text-gray-400">Tutora da Mel</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contato" class="py-24 bg-brand-softBg bg-opacity-50 border-t border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
+
+                <div class="lg:col-span-5 flex flex-col justify-between space-y-8">
+                    <div class="space-y-3">
+                        <span class="text-brand-deep font-bold text-sm tracking-wider uppercase">Fale Conosco</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-darkText tracking-tight">
+                            Estamos prontos para receber o seu pet
+                        </h2>
+                        <p class="text-gray-600 font-medium">
+                            Entre em contato conosco por telefone ou faça uma visita à nossa sede em Mogi das Cruzes.
+                        </p>
+                    </div>
+
+                    <div class="space-y-6">
+
+                        <div
+                            class="bg-white p-5 rounded-xl shadow-sm border border-gray-100 flex items-start space-x-4">
+                            <div class="text-brand-deep mt-1">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 fill-none stroke-current"
+                                    viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                                    <circle cx="12" cy="10" r="3" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-brand-darkText text-sm uppercase tracking-wide">Endereço</h4>
+                                <p class="text-gray-600 text-sm mt-0.5 font-medium">R. João Valente, 196 - Jardim
+                                    Cintia, Mogi das Cruzes - SP, 08820-330</p>
+                            </div>
+                        </div>
+
+                        <div
+                            class="bg-white p-5 rounded-xl shadow-sm border border-gray-100 flex items-start space-x-4">
+                            <div class="text-brand-deep mt-1">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 fill-none stroke-current"
+                                    viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <polyline points="12 6 12 12 16 14" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-brand-darkText text-sm uppercase tracking-wide">Horário de
+                                    Funcionamento</h4>
+                                <p class="text-gray-600 text-sm mt-0.5 font-medium">Segunda à sexta das 9h às 21h</p>
+                            </div>
+                        </div>
+
+                        <div
+                            class="bg-white p-5 rounded-xl shadow-sm border border-gray-100 flex items-start space-x-4">
+                            <div class="text-brand-deep mt-1">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 fill-none stroke-current"
+                                    viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path
+                                        d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-brand-darkText text-sm uppercase tracking-wide">Telefone /
+                                    WhatsApp</h4>
+                                <p class="text-gray-600 text-sm mt-0.5 font-medium">(11) 98986-2294</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div>
+                        <a href="https://wa.me/5511989862294" target="_blank" rel="noopener noreferrer"
+                            class="w-full inline-flex items-center justify-center py-4 bg-brand-deep hover:bg-brand-accent text-white font-bold rounded-xl shadow-md transition-all">
+                            Chamar no WhatsApp Agora
+                        </a>
+                    </div>
+                </div>
+
+                <div
+                    class="lg:col-span-7 h-[400px] lg:h-auto rounded-2xl overflow-hidden shadow-md border border-gray-100">
+                    <!-- <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1m4!2sR.+Jo%C3%A3o+Valente,+196+-+Jardim+Cintia,+Mogi+das+Cruzes+-+SP,+08820-330!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94c9bd0474a00833%3A0x2f97bdcbbe83f8b0!2sR.%20Jo%C3%A3o%20Valente%2C%20196%20-%20Jardim%20Cintia%2C%20Mogi%20das%20Cruzes%20-%20SP%2C%2008820-330!5e0!3m2!1spt-BR!2sbr!4v1710000000000!5m2!1spt-BR!2sbr"
+                        class="w-full h-full border-0" allowfullscreen="" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe> -->
+
+                    <iframe class="w-full h-full border-0"
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3658.6677707487574!2d-46.15041352378973!3d-23.50847315965304!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94cdd9dbbc59fd33%3A0x7fb9b9fd4a33908a!2sR%26R%20Sa%C3%BAde%20Animal!5e0!3m2!1spt-BR!2sbr!4v1781534403197!5m2!1spt-BR!2sbr"
+                        width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-white border-t border-gray-100 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div
+                class="flex flex-col sm:flex-row items-center justify-between border-b border-gray-100 pb-8 space-y-6 sm:space-y-0">
+
+                <div class="flex items-center space-x-3">
+                    <div class="w-8 h-8 rounded-lg bg-brand-deep flex items-center justify-center text-white">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 fill-current" viewBox="0 0 24 24">
+                            <path
+                                d="M12 14c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3zm-4.5-4c1.38 0 2.5-1.12 2.5-2.5S8.88 5 7.5 5 5 6.12 5 7.5 6.12 10 7.5 10zm9 0c1.38 0 2.5-1.12 2.5-2.5S17.88 5 16.5 5 14 6.12 14 7.5 15.12 10 16.5 10zm-11 7.5c0 1.38 1.12 2.5 2.5 2.5s2.5-1.12 2.5-2.5-1.12-2.5-2.5-2.5-2.5 1.12-2.5 2.5zm8 0c0 1.38 1.12 2.5 2.5 2.5s2.5-1.12 2.5-2.5-1.12-2.5-2.5-2.5-2.5 1.12-2.5 2.5z" />
+                        </svg>
+                    </div>
+                    <span class="text-lg font-bold tracking-tight text-brand-deep">R&R Saúde Animal</span>
+                </div>
+
+                <div class="flex space-x-6">
+                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"
+                        class="text-gray-400 hover:text-brand-deep transition-colors" aria-label="Instagram">
+                        <svg class="h-6 w-6 fill-current" viewBox="0 0 24 24">
+                            <path
+                                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z" />
+                        </svg>
+                    </a>
+                    <a href="https://facebook.com" target="_blank" rel="noopener noreferrer"
+                        class="text-gray-400 hover:text-brand-deep transition-colors" aria-label="Facebook">
+                        <svg class="h-6 w-6 fill-current" viewBox="0 0 24 24">
+                            <path
+                                d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <div
+                class="mt-8 flex flex-col md:flex-row items-center justify-between text-xs text-gray-400 font-medium space-y-2 md:space-y-0">
+                <p>&copy; 2026 Clínica Veterinária R&R Saúde Animal. Todos os direitos reservados.</p>
+                <p class="text-center md:text-right">Desenvolvido por Single Temas</p>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/5511989862294" target="_blank" rel="noopener noreferrer"
+        class="pulse-whatsapp fixed bottom-6 right-6 z-50 bg-[#25D366] text-white p-4 rounded-full shadow-2xl flex items-center justify-center hover:bg-[#20ba59] transition-colors focus:outline-none"
+        aria-label="Contato direto pelo WhatsApp">
+        <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
+            <path
+                d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.713-1.457L0 24zm6.59-4.846c1.6.95 3.498 1.45 5.441 1.451 5.428 0 9.842-4.414 9.845-9.845.001-2.631-1.024-5.105-2.887-6.968C17.18 1.87 14.704.846 12.01.846c-5.435 0-9.85 4.414-9.853 9.847-.001 1.993.521 3.946 1.512 5.669l-.999 3.65 3.737-.981zM17.486 14.4c-.3-.149-1.777-.878-2.051-.977-.274-.1-.474-.149-.673.15-.199.299-.772.977-.946 1.175-.174.199-.349.224-.648.075-.3-.149-1.266-.467-2.41-1.487-.89-.793-1.49-1.773-1.664-2.072-.174-.299-.019-.461.13-.609.135-.133.3-.349.449-.523.15-.174.2-.299.3-.499.1-.199.05-.374-.025-.523-.075-.15-.673-1.62-.922-2.218-.242-.584-.488-.504-.673-.513-.173-.008-.373-.01-.573-.01-.2 0-.523.075-.797.373-.274.299-1.045 1.022-1.045 2.492 0 1.47 1.07 2.891 1.219 3.09.149.199 2.107 3.216 5.106 4.51 1.171.507 2.022.775 2.721.997.702.222 1.34.192 1.844.117.562-.083 1.777-.726 2.027-1.429.25-.703.25-1.306.175-1.429-.076-.124-.275-.199-.574-.349z" />
+        </svg>
+    </a>
+
+</body>
+
+</html>
